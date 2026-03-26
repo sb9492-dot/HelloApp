@@ -1,24 +1,25 @@
 public class HelloApp {
     public static void main(String[] args) {
-        String message;
-
+        // Check if no arguments are provided
         if (args.length == 0) {
-            message = "World";
+            System.out.println("Hello, World!");
         } else {
             StringBuilder nameBuilder = new StringBuilder();
-            boolean first = true;
 
+            // Iterate through arguments using an enhanced for loop
             for (String name : args) {
-                if (!first) {
-                    nameBuilder.append(", ");
-                }
-                nameBuilder.append(name);
-                first = false;
+                // Always append the same delimiter after each name
+                nameBuilder.append(name).append(", ");
             }
 
-            message = nameBuilder.toString();
+            // Check length to avoid exceptions before applying substring()
+            if (nameBuilder.length() > 0) {
+                // Extract everything except the last two characters (", ")
+                String formattedNames = nameBuilder.substring(0, nameBuilder.length() - 2);
+                
+                // Print the final greeting
+                System.out.println("Hello, " + formattedNames + "!");
+            }
         }
-
-        System.out.println("Hello, " + message + "!");
     }
 }
